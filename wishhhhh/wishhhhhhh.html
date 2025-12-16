@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happiest Birthday ABRAR!!</title>
+
+<!-- ============ CONFIG ============ -->
+<script>
+window.WISH_CONFIG = {
+  NAME: "MI CIELO",
+  BACKGROUND: "assets/bgphoto.jpeg",
+  VIDEO: "assets/video.mp4",
+  SPOTIFY: "https://open.spotify.com/embed/playlist/6ZYQIRrA6g3EVTFqAXOODf",
+  PHOTOS: [
+    { src: "assets/photo1.jpeg", title: "A note to remember!" },
+    { src: "assets/photo2.jpeg", title: "My most fav man of all time!" },
+    { src: "assets/photo3.jpg", title: "poetry for abrar the legend!" }
+  ]
+};
+</script>
+
+<style>
+:root{--gold:#f5c47a;}
+*{box-sizing:border-box}
+body{margin:0;font-family:Poppins,system-ui;color:#fff;background:#000;overflow-x:hidden;}
+body::before{content:"";position:fixed;inset:0;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.75)), var(--bg);background-size:cover;background-position:center;z-index:-1;}
+.container{max-width:1100px;margin:40px auto;padding:28px;border-radius:22px;background:rgba(15,15,20,.7);backdrop-filter:blur(10px);box-shadow:0 40px 80px rgba(0,0,0,.6);}
+
+/* SLIDING TEXT */
+.slider{overflow:hidden;white-space:nowrap;width:100%;}
+.slider span{display:inline-block;padding-left:100%;animation:slideText 15s linear infinite;color:var(--gold);letter-spacing:1px;font-size:18px;}
+.footer-slider span{font-size:16px;color:#ddd;}
+@keyframes slideText{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+
+/* HEADER */
+header{text-align:center} h1{font-size:42px;margin:10px 0} .subtitle{color:#ddd}
+.name-reveal{display:inline-block;padding:8px 18px;border-radius:999px;background:linear-gradient(90deg,#d4af37,var(--gold));color:#000;font-weight:700;animation:pop 1s ease both;}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* GIFT */
+.gift-wrap{margin:30px auto;width:220px;height:220px;cursor:pointer;}
+.box{width:100%;height:100%;background:#111;border-radius:16px;display:flex;align-items:center;justify-content:center;position:relative;}
+.lid{position:absolute;top:-22px;width:100%;height:40%;background:#1b1b1b;border-radius:14px;transform-origin:bottom;transition:.9s;}
+.open .lid{transform:translateY(-40px) rotateX(20deg);}
+
+/* SURPRISE */
+.surprise{display:none;text-align:center;animation:fadeUp 1.2s ease both;}
+.surprise.show{display:block}
+.cake{font-size:90px;animation:float 3s infinite}
+.car{font-size:80px;animation:drive 3.5s linear infinite}
+@keyframes float{50%{transform:translateY(-12px)}} @keyframes drive{from{transform:translateX(-120px)}to{transform:translateX(120px)}} @keyframes fadeUp{from{opacity:0;transform:translateY(40px)}}
+
+/* CONFETTI */
+.confetti{position:fixed;top:-10px;width:8px;height:14px;animation:fall linear forwards;z-index:9999;}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+
+/* NAME EXPLOSION */
+.name-explosion{position:fixed;pointer-events:none;font-weight:800;color:var(--gold);animation:explode 1.2s ease-out forwards;}
+@keyframes explode{to{transform:translate(var(--x),var(--y)) scale(.4) rotate(360deg);opacity:0;}}
+
+/* GALLERY */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px;margin-top:40px;}
+.polaroid{background:#111;padding:12px;border-radius:14px;}
+.polaroid img{width:100%;height:150px;object-fit:cover;border-radius:10px;cursor:pointer;transition: transform .3s;}
+.polaroid img:hover{transform: scale(1.05);}
+.polaroid div{font-weight:500;text-align:center;margin-top:6px;font-size:14px;color:#ffd700;text-shadow:1px 1px 2px #000;}
+
+/* VIDEO */
+.video-section{text-align:center;margin:50px 0} .video-section h2{color:var(--gold)}
+.video-wrap{max-width:700px;margin:auto;border-radius:18px;overflow:hidden;box-shadow:0 25px 60px rgba(0,0,0,.6);}
+video{width:100%;background:#000}
+
+/* SPOTIFY */
+.spotify{max-width:600px;margin:40px auto;border-radius:16px;overflow:hidden}
+
+/* FOOTER */
+footer{margin-top:50px}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div class="slider">
+    <span>🎉 Today is all about YOU — Let’s Celebrate Your Special Day sir!!“You make my heart race… and my brain do silly fun things! HAPPY ABRAR DAY, my favorite chaos!” 🎂✨</span>
+  </div>
+
+  <h1>Happiest Birthday ABRAR🎉</h1>
+  <div class="subtitle">
+    For <span id="name" class="name-reveal">—</span>
+  </div>
+</header>
+
+<div class="gift-wrap" id="gift">
+  <div class="box" id="box">
+    <div class="lid"></div>
+    Open Your Surprise 🎁
+  </div>
+</div>
+
+<div class="surprise" id="surprise">
+  <div class="cake">🎂🔥</div>
+  <div class="car">🏎️</div>
+  <div style="color:var(--gold)">A sweet and cool ride into another year ✨</div>
+</div>
+
+<section class="gallery" id="gallery"></section>
+
+<section class="video-section">
+  <h2>A Special Moment 🎥</h2>
+  <div class="video-wrap">
+    <video id="birthdayVideo" controls>
+      <source src="" type="video/mp4">
+    </video>
+  </div>
+</section>
+
+<div class="spotify" id="spotify"></div>
+
+<footer>
+  <div class="slider footer-slider">
+    <span>💖 “To my fav man in the universe: Stay healthy, crush your goals, and chase your dreams… I’ll be cheering (and teasing) you every step of the way!cheers to another year of you doing everything best,working hard and making us all proud!”🎈🎁</span>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" style="
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.9);
+    justify-content:center;
+    align-items:center;
+    z-index:10000;
+">
+  <img id="lightbox-img" src="" style="max-width:90%; max-height:90%; border-radius:16px;">
+</div>
+
+</div>
+
+<script>
+const cfg = window.WISH_CONFIG;
+const box = document.getElementById("box");
+
+/* SET DATA */
+document.body.style.setProperty("--bg", `url(${cfg.BACKGROUND})`);
+name.textContent = cfg.NAME;
+
+/* GALLERY WITH TITLES */
+cfg.PHOTOS.forEach(p => {
+  const div = document.createElement("div");
+  div.className = "polaroid";
+
+  const img = document.createElement("img");
+  img.src = p.src;
+  img.alt = p.title || "";
+  img.onerror = () => console.error("Image not found:", p.src);
+  div.appendChild(img);
+
+  if(p.title){
+    const caption = document.createElement("div");
+    caption.textContent = p.title;
+    div.appendChild(caption);
+  }
+
+  gallery.appendChild(div);
+});
+
+/* LIGHTBOX CLICK */
+document.querySelectorAll(".polaroid img").forEach(img=>{
+  img.onclick = () => {
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lightbox-img");
+    lbImg.src = img.src;
+    lb.style.display = "flex";
+  }
+});
+document.getElementById("lightbox").onclick = () => {
+  document.getElementById("lightbox").style.display = "none";
+};
+
+/* SPOTIFY */
+if(cfg.SPOTIFY){
+  spotify.innerHTML = `<iframe style="border-radius:12px" 
+    src="${cfg.SPOTIFY}" 
+    width="100%" height="352" frameborder="0" 
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+    allowfullscreen loading="lazy"></iframe>`;
+}
+
+/* VIDEO */
+if(cfg.VIDEO){
+  birthdayVideo.src = cfg.VIDEO;
+  birthdayVideo.load();
+}
+
+/* CONFETTI */
+function launchConfetti(){
+  for(let i=0;i<120;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.backgroundColor=["#ffd700","#ff6fa3","#7cf3ff","#fff"][Math.random()*4|0];
+    c.style.animationDuration=2+Math.random()*3+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),5000);
+  }
+}
+
+/* NAME EXPLOSION */
+function explodeName(){
+  const r=name.getBoundingClientRect();
+  for(let i=0;i<60;i++){
+    const s=document.createElement("span");
+    s.className="name-explosion";
+    s.textContent=cfg.NAME[Math.random()*cfg.NAME.length|0];
+    s.style.left=r.left+r.width/2+"px";
+    s.style.top=r.top+r.height/2+"px";
+    s.style.setProperty("--x",(Math.random()*300-150)+"px");
+    s.style.setProperty("--y",(Math.random()*300-150)+"px");
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),1300);
+  }
+}
+
+/* GIFT CLICK */
+gift.onclick=()=>{
+  box.classList.add("open");
+  surprise.classList.add("show");
+  launchConfetti();
+  explodeName();
+  birthdayVideo.play();
+};
+</script>
+</body>
+</html>
